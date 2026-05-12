@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品集</title>
+<style>
+  :root { --bg:#0a0a0f;--surface:#111118;--surface2:#16161f;--text:#eeeef2;--text2:#9898a8;--text3:#606078;--accent:#7c6ff7;--accent2:#5b9cf5;--border:rgba(255,255,255,0.06);--radius:14px;--radius-lg:22px;--ts:0.3s cubic-bezier(0.4,0,0.2,1); }
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;cursor:default;overflow-x:hidden}
+  .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.25;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}
+  .cursor-dot{position:fixed;z-index:0;pointer-events:none;width:8px;height:8px;border-radius:50%;background:#9b8fff;box-shadow:0 0 16px 4px rgba(124,111,247,.9),0 0 40px 12px rgba(124,111,247,.4);transform:translate(-50%,-50%);transition:opacity .3s}
+  .cursor-glow{position:fixed;z-index:0;pointer-events:none;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(124,111,247,.18) 0%,rgba(91,156,245,.08) 30%,rgba(124,111,247,.02) 55%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .3s}
+  .cursor-glow2{position:fixed;z-index:0;pointer-events:none;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(139,120,255,.25) 0%,rgba(139,120,255,.06) 40%,transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+  .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(22,22,31,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:100px;z-index:100;display:flex;gap:4px;padding:5px}
+  .nav a{text-decoration:none;color:var(--text2);font-size:13px;font-weight:500;padding:9px 18px;border-radius:100px;transition:var(--ts)}
+  .nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .section{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:100px 24px}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .hero{position:relative;z-index:2;padding:200px 24px 100px;text-align:center;max-width:720px;margin:0 auto}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border:1px solid rgba(124,111,247,.3);border-radius:100px;font-size:13px;color:var(--accent);background:rgba(124,111,247,.06);margin-bottom:28px}
+  .hero-badge::before{content:"";width:7px;height:7px;background:#10b981;border-radius:50%;box-shadow:0 0 8px #10b981}
+  .hero h1{font-size:52px;font-weight:700;letter-spacing:-0.04em;line-height:1.15;margin-bottom:20px;background:linear-gradient(135deg,#fff 20%,#b8b0f8 60%,#7c9bf5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero p{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:13px 30px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:var(--ts);border:none;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,#7c6ff7,#5b9cf5);color:#fff;box-shadow:0 6px 24px rgba(124,111,247,.3)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,111,247,.45)}
+  .btn-outline{background:transparent;color:#ddd;border:1px solid rgba(255,255,255,.12)}
+  .btn-outline:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+  .sec-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:14px}
+  .sec-title{font-size:32px;font-weight:700;letter-spacing:-0.02em;margin-bottom:48px;line-height:1.2}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .about-text p{color:var(--text2);margin-bottom:18px;font-size:15px}
+  .info-list{list-style:none}
+  .info-list li{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:14px}
+  .info-list li span:first-child{color:var(--text3)}.info-list li span:last-child{font-weight:500}
+  .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .work-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transform-style:preserve-3d;perspective:800px;position:relative;transition:border-color .3s,box-shadow .3s,transform .3s}
+  .work-card::after{content:"点击查看详情";position:absolute;bottom:16px;right:20px;font-size:11px;color:var(--text3);opacity:0;transition:opacity .3s;z-index:5}
+  .work-card:hover::after{opacity:1}
+  .work-card:hover{border-color:rgba(124,111,247,.4);box-shadow:0 20px 48px rgba(0,0,0,.4)}
+  .work-body{padding:22px}.work-body h3{font-size:16px;margin-bottom:8px}
+  .work-body p{font-size:13px;color:var(--text2);line-height:1.5}
+  .work-tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .work-tag{padding:4px 12px;background:rgba(124,111,247,.1);color:var(--accent);border-radius:100px;font-size:11px;font-weight:600}
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transform-style:preserve-3d;perspective:800px;transition:border-color .3s,box-shadow .3s}
+  .skill-card:hover{border-color:rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+  .skill-card h3{font-size:16px;margin-bottom:20px}
+  .skill-item{margin-bottom:16px}.skill-item:last-child{margin-bottom:0}
+  .skill-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+  .skill-label span:last-child{color:var(--text3)}
+  .skill-bar{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+  .skill-fill{height:100%;border-radius:3px;transition:width 1s ease}
+  .skill-card:nth-child(1) .skill-fill{background:linear-gradient(90deg,#7c6ff7,#a78bfa)}
+  .skill-card:nth-child(2) .skill-fill{background:linear-gradient(90deg,#5b9cf5,#67e8f9)}
+  .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .modal-overlay.open{opacity:1;pointer-events:auto}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:640px;width:100%;max-height:80vh;overflow-y:auto;padding:36px;position:relative;transform:translateY(20px) scale(.96);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .modal-overlay.open .modal{transform:translateY(0) scale(1)}
+  .modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;background:var(--surface2);color:var(--text2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--ts)}
+  .modal-close:hover{border-color:rgba(255,255,255,.3);color:#fff}
+  .modal-thumb{height:180px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:24px}
+  .modal h2{font-size:24px;margin-bottom:8px}
+  .modal .modal-tags{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+  .modal .modal-meta{font-size:13px;color:var(--text3);margin-bottom:20px}
+  .modal .modal-section{margin-bottom:20px}
+  .modal .modal-section h3{font-size:14px;margin-bottom:8px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .modal .modal-section p,.modal .modal-section li{font-size:14px;color:var(--text2);line-height:1.7}
+  .modal .modal-section ul{padding-left:20px}
+  .modal .modal-section li{margin-bottom:6px}
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .contact-item{display:flex;gap:16px;align-items:flex-start;padding:22px;border:1px solid var(--border);border-radius:var(--radius-lg);text-decoration:none;color:var(--text);transition:var(--ts);background:var(--surface)}
+  .contact-item:hover{border-color:rgba(124,111,247,.4);background:var(--surface2)}
+  .contact-icon{width:44px;height:44px;background:rgba(124,111,247,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .contact-item h4{font-size:14px;margin-bottom:4px}.contact-item p{font-size:13px;color:var(--text3)}
+  .social-row{display:flex;gap:12px;margin-top:28px}
+  .social-link{width:46px;height:46px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text2);transition:var(--ts);font-size:13px;font-weight:600;background:var(--surface)}
+  .social-link:hover{border-color:var(--accent);color:var(--accent);background:rgba(124,111,247,.08);box-shadow:0 6px 20px rgba(124,111,247,.25)}
+  footer{position:relative;z-index:2;text-align:center;padding:48px 24px;font-size:13px;color:var(--text3)}
+  @media(max-width:640px){.nav{gap:0;padding:4px}.nav a{font-size:11px;padding:8px 12px}.hero h1{font-size:30px}.hero{padding:140px 20px 60px}.section{padding:60px 20px}.about-grid,.works-grid,.skills-grid,.contact-grid{grid-template-columns:1fr}.sec-title{font-size:24px}.cursor-glow{width:400px;height:400px}.cursor-glow2{width:200px;height:200px}.modal-overlay{padding:16px}.modal{padding:24px}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="cursor-dot" id="cd"></div><div class="cursor-glow" id="cg"></div><div class="cursor-glow2" id="cg2"></div>
+<nav class="nav">
+  <a href="#home">首页</a><a href="#about">关于</a><a href="#works">作品</a><a href="#skills">技能</a><a href="#contact">联系</a>
+</nav>
+<section class="hero reveal" id="home">
+  <div class="hero-badge">应届毕业生 · 求职中</div>
+  <h1>创意与数据之间，<br>我选择都要</h1>
+  <p>网络与新媒体专业，专注内容创作、新媒体运营与 AI 工具应用。<br>用技术让好内容被更多人看见。</p>
+  <div class="hero-btns"><a href="#works" class="btn btn-primary">浏览作品</a><a href="#contact" class="btn btn-outline">联系我</a></div>
+</section>
+<section class="section" id="about">
+  <div class="sec-label reveal">关于我</div>
+  <h2 class="sec-title reveal">不只是写文章，更懂数据与策略</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>网络与新媒体专业在读，系统学习新闻采写、新媒体运营、视频剪辑与数据新闻。课余运营个人社交账号，累计产出图文内容 50+ 篇。</p>
+      <p>擅长用 AI 工具辅助内容生产——从选题策划到素材整理再到初稿输出，效率提升 3 倍以上。对短视频数据分析与营销策划有浓厚兴趣。</p>
+      <p>正在寻找新媒体运营 / 内容策划方向的实习机会。</p>
+    </div>
+    <ul class="info-list reveal">
+      <li><span>姓名</span><span>李炽鸿</span></li><li><span>学校</span><span>广州华立学院</span></li><li><span>专业</span><span>网络与新媒体</span></li><li><span>年级</span><span>2023 级</span></li><li><span>城市</span><span>广州</span></li><li><span>邮箱</span><span>lch@example.com</span></li><li><span>微信</span><span>lch_2023</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section" id="works">
+  <div class="sec-label reveal">精选作品</div>
+  <h2 class="sec-title reveal">点击卡片查看详情</h2>
+  <div class="works-grid">
+    <div class="work-card reveal" data-tilt data-modal="m1"><div class="work-body"><h3>大学生就业形势深度分析</h3><p>基于 2026 年最新数据，探讨 AI 时代传媒专业毕业生的机遇与挑战。</p><div class="work-tags"><span class="work-tag">深度报道</span><span class="work-tag">数据分析</span></div></div></div>
+    <div class="work-card reveal" data-tilt data-modal="m2"><div class="work-body"><h3>校园生活 Vlog 系列</h3><p>策划制作 3 期校园主题短视频，累计播放量 8 万+。</p><div class="work-tags"><span class="work-tag">视频策划</span><span class="work-tag">剪辑</span></div></div></div>
+    <div class="work-card reveal" data-tilt data-modal="m3"><div class="work-body"><h3>公众号运营数据复盘</h3><p>3 个月运营数据可视化分析，提出方案后次月打开率提升 40%。</p><div class="work-tags"><span class="work-tag">运营</span><span class="work-tag">数据可视化</span></div></div></div>
+    <div class="work-card reveal" data-tilt data-modal="m4"><div class="work-body"><h3>品牌新媒体营销方案</h3><p>为本地餐饮品牌设计抖音+小红书整合营销策划案。</p><div class="work-tags"><span class="work-tag">营销策划</span><span class="work-tag">品牌</span></div></div></div>
+  </div>
+</section>
+<section class="section" id="skills">
+  <div class="sec-label reveal">技能</div><h2 class="sec-title reveal">能力工具箱</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal" data-tilt><h3>内容创作</h3>
+      <div class="skill-item"><div class="skill-label"><span>文案写作</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>短视频策划</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>新媒体排版</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+    <div class="skill-card reveal" data-tilt><h3>技术工具</h3>
+      <div class="skill-item"><div class="skill-label"><span>PR / 剪映</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>数据可视化</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>AI 工具应用</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="contact">
+  <div class="sec-label reveal">联系方式</div><h2 class="sec-title reveal">找到我</h2>
+  <div class="contact-grid">
+    <a href="mailto:lch@example.com" class="contact-item reveal"><div class="contact-icon">✉</div><div><h4>邮箱</h4><p>lch@example.com</p></div></a>
+    <a href="#" class="contact-item reveal"><div class="contact-icon">📱</div><div><h4>微信</h4><p>lch_2023</p></div></a>
+    <a href="#" class="contact-item reveal"><div class="contact-icon">📸</div><div><h4>小红书</h4><p>@你的账号</p></div></a>
+    <a href="#" class="contact-item reveal"><div class="contact-icon">🎵</div><div><h4>抖音</h4><p>@你的账号</p></div></a>
+  </div>
+  <div class="social-row reveal"><a href="#" class="social-link">GH</a><a href="#" class="social-link">号</a><a href="#" class="social-link">B</a><a href="#" class="social-link">即</a></div>
+</section>
+<footer>&copy; 2026</footer>
+
+<div class="modal-overlay" id="m1"><div class="modal"><button class="modal-close" data-close="m1">✕</button><div class="modal-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">📝</div><h2>大学生就业形势深度分析</h2><div class="modal-tags"><span class="work-tag">深度报道</span><span class="work-tag">数据分析</span></div><div class="modal-meta">2026 年 5 月 · 约 3800 字 · 独立完成</div><div class="modal-section"><h3>项目背景</h3><p>结合 2026 年我国高校毕业生达 1270 万的最新数据，系统分析当前大学生就业市场的供需矛盾、结构性错配以及 AI 技术对传统岗位的冲击，探讨网络与新媒体专业毕业生的应对策略。</p></div><div class="modal-section"><h3>我的工作</h3><ul><li>收集并整理 2022-2026 年高校毕业生人数、行业薪资、岗位需求等多维度数据</li><li>从就业压力、结构矛盾、政策支持三个层面构建分析框架</li><li>结合所学专业提出 AI 时代传媒人的竞争力提升路径</li><li>论文按学术规范撰写，含摘要、关键词、参考文献</li></ul></div><div class="modal-section"><h3>成果亮点</h3><p>论文被选为课程优秀范文；核心观点"网络与新媒体 + AI 工具应用 = 差异化竞争力"在班级分享中获得好评。</p></div></div></div>
+
+<div class="modal-overlay" id="m2"><div class="modal"><button class="modal-close" data-close="m2">✕</button><div class="modal-thumb" style="background:linear-gradient(135deg,#1e1b2e,#2d1b3d)">🎬</div><h2>校园生活 Vlog 系列</h2><div class="modal-tags"><span class="work-tag">视频策划</span><span class="work-tag">剪辑</span></div><div class="modal-meta">2025 年 9-11 月 · 共 3 期 · 抖音/小红书双平台</div><div class="modal-section"><h3>背景</h3><p>以大一新生的真实日常为主题，策划制作 3 期竖版短视频，展现校园学习、社团活动、日常生活三个切面。</p></div><div class="modal-section"><h3>我的工作</h3><ul><li>独立完成选题策划、脚本撰写、拍摄分镜设计</li><li>使用剪映完成剪辑、配乐、字幕、调色全流程</li><li>根据平台特性差异化发布：抖音侧重节奏和钩子，小红书侧重封面和文案</li><li>发布后跟踪互动数据，复盘优化内容方向</li></ul></div><div class="modal-section"><h3>成果</h3><p>累计播放量 8 万+，单条最高互动率 12%，其中一条被学校官方账号转发。</p></div></div></div>
+
+<div class="modal-overlay" id="m3"><div class="modal"><button class="modal-close" data-close="m3">✕</button><div class="modal-thumb" style="background:linear-gradient(135deg,#0f1f1a,#0d2b1f)">📊</div><h2>公众号运营数据复盘</h2><div class="modal-tags"><span class="work-tag">运营</span><span class="work-tag">数据可视化</span></div><div class="modal-meta">2025 年 10-12 月 · 校级公众号 · 独立分析</div><div class="modal-section"><h3>背景</h3><p>对校级学生组织公众号近 3 个月运营数据进行系统性复盘，找出选题、发布时间、标题策略与阅读量的关系。</p></div><div class="modal-section"><h3>分析过程</h3><ul><li>导出后台数据（阅读量、分享量、打开率、取关率等）</li><li>用 Excel 进行数据清洗和可视化（折线图、柱状图、热力日历）</li><li>对 50+ 篇文章按选题类型、发布时间、标题句式进行标签分类</li><li>发现"干货合集"类打开率明显高于"活动通知"类，晚 8-9 点发布最优</li></ul></div><div class="modal-section"><h3>优化效果</h3><p>提出优化方案后，次月平均打开率从 8.5% 提升至 11.9%，提升约 40%。</p></div></div></div>
+
+<div class="modal-overlay" id="m4"><div class="modal"><button class="modal-close" data-close="m4">✕</button><div class="modal-thumb" style="background:linear-gradient(135deg,#2d1a1a,#3d1b1b)">🎨</div><h2>品牌新媒体营销方案</h2><div class="modal-tags"><span class="work-tag">营销策划</span><span class="work-tag">品牌</span></div><div class="modal-meta">2026 年 3 月 · 课程大作业 · 小组项目</div><div class="modal-section"><h3>项目背景</h3><p>为本地新式茶饮品牌设计抖音 + 小红书的整合营销策划方案，目标两个月内提升品牌曝光度并带动到店客流。</p></div><div class="modal-section"><h3>我的工作</h3><ul><li>竞品分析：调研同城 3 家竞品的内容策略与数据表现</li><li>用户画像：锁定 18-28 岁女性消费者为核心受众</li><li>内容日历：策划 8 周共 24 条内容，含种草、幕后故事、UGC 三个系列</li><li>达人矩阵：设计 KOC 合作方案与预算分配</li><li>效果预估：设定曝光量、互动率、转化率三级指标</li></ul></div><div class="modal-section"><h3>亮点</h3><p>方案中加入"用户生成内容激励计划"，通过打卡返券机制撬动自然流量，获老师"可落地性强"的评价。</p></div></div></div>
+
+<script>
+(function(){
+var d=document.getElementById('cd'),g=document.getElementById('cg'),g2=document.getElementById('cg2');
+var mx=-100,my=-100,gx=-100,gy=-100,g2x=-100,g2y=-100,dx=-100,dy=-100;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+document.addEventListener('mouseleave',function(){d.style.opacity='0';g.style.opacity='0';g2.style.opacity='0'});
+document.addEventListener('mouseenter',function(){d.style.opacity='1';g.style.opacity='1';g2.style.opacity='1'});
+(function a(){dx+=(mx-dx)*0.5;dy+=(my-dy)*0.5;d.style.left=dx+'px';d.style.top=dy+'px';g2x+=(mx-g2x)*0.06;g2y+=(my-g2y)*0.06;g2.style.left=g2x+'px';g2.style.top=g2y+'px';gx+=(mx-gx)*0.04;gy+=(my-gy)*0.04;g.style.left=gx+'px';g.style.top=gy+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('[data-tilt]').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.transform='perspective(800px) rotateX('+((e.clientY-r.top)/r.height*2-1)*-8+'deg) rotateY('+((e.clientX-r.left)/r.width*2-1)*8+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform='perspective(800px) rotateX(0) rotateY(0)';c.style.transition='transform 0.5s ease'});c.addEventListener('mouseenter',function(){c.style.transition='transform 0.1s ease'})});
+document.querySelectorAll('[data-modal]').forEach(function(c){c.addEventListener('click',function(){var m=document.getElementById(c.dataset.modal);if(m){m.classList.add('open');document.body.style.overflow='hidden'}})});
+document.querySelectorAll('.modal-close').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();b.closest('.modal-overlay').classList.remove('open');document.body.style.overflow=''})});
+document.querySelectorAll('.modal-overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o){o.classList.remove('open');document.body.style.overflow=''}})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.open').forEach(function(m){m.classList.remove('open')});document.body.style.overflow=''}});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script>
+</body>
+</html>
